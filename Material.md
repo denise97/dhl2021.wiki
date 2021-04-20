@@ -23,7 +23,7 @@
 * Methods:
   * [TensorFlow tutorial on time series forecasting](https://www.tensorflow.org/tutorials/structured_data/time_series), but
 we might want to start simpler with
-  * [(S)ARIMA(X) models](https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/)
+  * (S)ARIMA(X) models, check out https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/
   * time-series forecasting with Recurrent Neural Networks (RNNs) and Hidden Markov Models (HMMs)
  
  ## Federated Learning for Predicting Complications After Surgery
