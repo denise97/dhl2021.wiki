@@ -11,6 +11,7 @@
   * Guide/scripts [Create MIMIC-III in a local Postgres database](https://github.com/MIT-LCP/mimic-code/tree/master/buildmimic/postgres)
   * Tutorial [Querying MIMIC-III](https://mimic.physionet.org/tutorials/intro-to-mimic-iii/)
   * **Schema [mimic-schema-spy](https://mit-lcp.github.io/mimic-schema-spy/)**
+  * CSVs following [RFC 4180 standard](https://tools.ietf.org/html/rfc4180)
 * [HiRID](https://hirid.intensivecare.ai/) vital parameters with a high(er) time-resolution but no alarm data
   * **[HiRID, a high time-resolution ICU dataset 1.1.1](https://physionet.org/content/hirid/1.1.1/)** (**None of us** have access)
 * [eICU CRD](https://eicu-crd.mit.edu/) periodic vital parameters (every 5 minutes) but also no alarm data
