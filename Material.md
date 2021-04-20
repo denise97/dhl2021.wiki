@@ -7,6 +7,7 @@
 * [MIMIC-III](https://mimic.physionet.org/) has irregular vital parameters and alarm thresholds (but no alarm events)
   * **[MIMIC-III Clinical Database 1.4](https://physionet.org/content/mimiciii/1.4/)** (Denise & Marius have access)
   * [MIMIC website](https://mimic.physionet.org/mimicdata/)
+  * [MIMIC-III paper](https://www.nature.com/articles/sdata201635)
   * Guide/scripts [Create MIMIC-III in a local Postgres database](https://github.com/MIT-LCP/mimic-code/tree/master/buildmimic/postgres)
   * Tutorial [Querying MIMIC-III](https://mimic.physionet.org/tutorials/intro-to-mimic-iii/)
   * **Schema [mimic-schema-spy](https://mit-lcp.github.io/mimic-schema-spy/)**
@@ -21,8 +22,8 @@
   * https://gitlab.hpi.de/jonas.chromik/eicu-crd-forecasting
 * Methods:
   * [TensorFlow tutorial on time series forecasting](https://www.tensorflow.org/tutorials/structured_data/time_series), but
-you might want to start simpler with...
-  * ...(S)ARIMA(X) models, check out https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/
+you might want to start simpler with
+  * (S)ARIMA(X) models, check out https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/
   * time-series forecasting with Recurrent Neural Networks (RNNs) and Hidden Markov Models (HMMs)
  
  ## Federated Learning for Predicting Complications After Surgery
