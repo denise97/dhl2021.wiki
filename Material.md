@@ -5,7 +5,7 @@
 ### Materials
 
 * [MIMIC-III](https://mimic.physionet.org/) has irregular vital parameters and alarm thresholds (but no alarm events)
-  * **[MIMIC-III Clinical Database 1.4](https://physionet.org/content/mimiciii/1.4/)** (Denise & Marius have access)
+  * **[MIMIC-III Clinical Database 1.4](https://physionet.org/content/mimiciii/1.4/)** (All of us have access)
   * [MIMIC website](https://mimic.physionet.org/mimicdata/)
   * [MIMIC-III paper](https://www.nature.com/articles/sdata201635)
   * Guide/scripts [Create MIMIC-III in a local Postgres database](https://github.com/MIT-LCP/mimic-code/tree/master/buildmimic/postgres)
@@ -15,7 +15,7 @@
 * [HiRID](https://hirid.intensivecare.ai/) vital parameters with a high(er) time-resolution but no alarm data
   * **[HiRID, a high time-resolution ICU dataset 1.1.1](https://physionet.org/content/hirid/1.1.1/)** (**None of us** have access)
 * [eICU CRD](https://eicu-crd.mit.edu/) periodic vital parameters (every 5 minutes) but also no alarm data
-  * **[eICU Collaborative Research Database 2.0](https://physionet.org/content/eicu-crd/2.0/)** (Denise & Marius have access)
+  * **[eICU Collaborative Research Database 2.0](https://physionet.org/content/eicu-crd/2.0/)** (All of us have access)
   * [eICU git repo](https://github.com/mit-lcp/eicu-code)
   * **[eICU website](https://eicu-crd.mit.edu/gettingstarted/access/)**
 * GitLab Repos Jonas:
