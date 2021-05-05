@@ -28,7 +28,7 @@ pdf = pd.read_parquet(filepath, engine='pyarrow')
 ```
 
 The following data sets are available:
-* **`chartevents_subset.parquet`** (9182432 rows × 15 columns, 165 MB)
+* **`chartevents_subset.parquet`** (9180621 rows × 15 columns, 109 MB)
   * Subset of the MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * No change in columns, all have been kept.
   * The number of rows has been significantly reduced by filtering for specific ITEMIDs and removing rows without ICUSTAY_ID:
