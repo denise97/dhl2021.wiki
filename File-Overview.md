@@ -109,3 +109,75 @@ The following data sets are available:
   * Unique ICU stays in MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * Not available on server yet
   * Only column 'ICUSTAY_ID' has been kept, on which uniqueness has been applied.
+* **`medication_subset.parquet`** (1287829 rows × 10 columns, 9833 KB)
+  * Subset of the MIMIC-III data set called `PRESCRIPTIONS.csv` containing the medication information for each relevant ICUSTAY_ID with its date period, drug type, drug name and dosis
+  * Relevant ICUSTAY_IDs are the ones that can be found in `unique_icustays_in_chartevents_subset.parquet`
+  * Additionally contains integer column DATE_DIF with difference betweeen STARTDATE and ENDDATE in days (negative differences removed)
+  * Freed from rows with NaN entries 
+    * ```python
+      import numpy as np
+      import pandas as pd
+      import dask.dataframe as dd
+      from dask.diagnostics import ProgressBar
+
+      # Data types based on MIMIC schema specification https://mit-lcp.github.io/mimic-schema-spy/tables/prescriptions.html
+      # Problem: Complicated use of integer data types with NaNs in Pandas, see https://pandas.pydata.org/pandas-docs/stable/user_guide/gotchas.html#nan-integer-na-values-and-na-type-promotions
+      # Decision: Integers are read in as 'float64', strings as 'object', and timestamps via Dask's parse_dates provided for this purpose
+      prescriptions = dd.read_csv('../data/mimic-iii-clinical-database-1.4/PRESCRIPTIONS.csv', parse_dates=['STARTDATE', 'ENDDATE'], dtype={
+          'ROW_ID': 'float64', # int4 according to specification
+          'SUBJECT_ID': 'float64', # int4 according to specification
+          'HADM_ID': 'float64', # int4 according to specification
+          'ICUSTAY_ID': 'float64', # int4 according to specification
+
+          'DRUG_TYPE': 'object', # varchar according to specification
+          'DRUG': 'object', # varchar according to specification
+          'DRUG_NAME_POE': 'object', # varchar according to specification
+          'DRUG_NAME_GENERIC': 'object', # varchar according to specification
+          'FORMULARY_DRUG_CD': 'object', # varchar according to specification
+
+          'GSN': 'object', # varchar according to specification
+          'NDC': 'object', # varchar according to specification
+
+          'PROD_STRENGTH': 'object', # varchar according to specification
+          'DOSE_VAL_RX': 'object', # varchar according to specification
+          'DOSE_UNIT_RX': 'object', # varchar according to specification
+          'FORM_VAL_DISP': 'object', # varchar according to specification
+          'FORM_UNIT_DISP': 'object', # varchar according to specification
+          'ROUTE': 'object' # varchar according to specification
+      })
+
+      unique_ICU_stays = pd.read_parquet('../data/unique_icustays_in_chartevents_subset.parquet', engine='pyarrow')
+
+      with ProgressBar():
+          # Extract relevant columns (ICUSTAY_ID, date period, drug type, drug name and its dosis)
+          medication_subset = prescriptions[['ICUSTAY_ID', 'STARTDATE', 'ENDDATE', 'DRUG_TYPE', 'DRUG', 'DOSE_VAL_RX', 'DOSE_UNIT_RX', 'FORM_VAL_DISP', 'FORM_UNIT_DISP']]
+
+          # Filter by ICUSTAY_IDs
+          medication_subset = medication_subset[medication_subset.ICUSTAY_ID.isin(unique_ICU_stays.ICUSTAY_ID)]
+          # Convert ICUSTAY_ID to integer (aka remove ".0")
+          medication_subset['ICUSTAY_ID'] = medication_subset['ICUSTAY_ID'].astype(int)
+
+          # Drop 783 rows with ENDDATE = NaT
+          medication_subset = medication_subset[medication_subset.ENDDATE.notnull()]
+          # Drop 634 rows with FORM_UNIT_DISP = NaN (also removes rows with NAN entries in DOSE_VAL_RX, DOSE_UNIT_RX and FORM_VAL_DISP columns)
+          medication_subset = medication_subset[medication_subset.FORM_UNIT_DISP.notnull()]
+
+          # Apply the previously defined commands to the Dask DataFrame, resulting in the desired Pandas DataFrame
+          medication_subset = medication_subset.compute()
+
+      # Calculate difference betweeen STARTDATE and ENDDATE
+      medication_subset['DATE_DIF'] = pd.to_datetime(medication_subset['ENDDATE']) - pd.to_datetime(medication_subset['STARTDATE'])
+      # Extract integer values (aka remove " days")
+      medication_subset['DATE_DIF'] = (medication_subset['DATE_DIF'] / np.timedelta64(1,'D')).astype(int)
+      # Remove 5,546 negative date differences (STARTDATE after ENDDATE)
+      medication_subset = medication_subset[medication_subset['DATE_DIF'] >= 0]
+
+      # Sort rows for better overview
+      medication_subset = medication_subset.sort_values(by=['ICUSTAY_ID', 'STARTDATE','ENDDATE'])
+
+      # Reset index
+      medication_subset = medication_subset.reset_index(drop=True)
+
+      # Save as parquet file
+      pd.DataFrame(medication_subset).to_parquet('../data/medication_subset.parquet', engine='pyarrow')
+      ```
