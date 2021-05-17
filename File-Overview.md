@@ -182,5 +182,4 @@ The following data sets are available:
       pd.DataFrame(medication_subset).to_parquet('../data/prescriptions_based_medications.parquet', engine='pyarrow')
       ```
 * **`inputevents_based_medications.parquet`** (1282499 rows × 21 columns, 60.315 KB)
-  * Not available on server yet
   * tbc
