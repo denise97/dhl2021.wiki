@@ -109,7 +109,7 @@ The following data sets are available:
   * Unique ICU stays in MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * Not available on server yet
   * Only column 'ICUSTAY_ID' has been kept, on which uniqueness has been applied.
-* **`medication_subset.parquet`** (1287829 rows × 10 columns, 9833 KB)
+* **`prescriptions_based_medications.parquet`** (1287829 rows × 10 columns, 9.833 KB)
   * Subset of the MIMIC-III data set called `PRESCRIPTIONS.csv` containing the medication information for each relevant ICUSTAY_ID with its date period, drug type, drug name and dosis
   * Relevant ICUSTAY_IDs are the ones that can be found in `unique_icustays_in_chartevents_subset.parquet`
   * Additionally contains integer column DATE_DIF with difference betweeen STARTDATE and ENDDATE in days (negative differences removed)
@@ -179,5 +179,8 @@ The following data sets are available:
       medication_subset = medication_subset.reset_index(drop=True)
 
       # Save as parquet file
-      pd.DataFrame(medication_subset).to_parquet('../data/medication_subset.parquet', engine='pyarrow')
+      pd.DataFrame(medication_subset).to_parquet('../data/prescriptions_based_medications.parquet', engine='pyarrow')
       ```
+* **`inputevents_based_medications.parquet`** (1282499 rows × 21 columns, 60.315 KB)
+  * Not available on server yet
+  * tbc
