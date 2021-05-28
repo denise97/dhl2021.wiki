@@ -182,4 +182,112 @@ The following data sets are available:
       pd.DataFrame(medication_subset).to_parquet('../data/prescriptions_based_medications.parquet', engine='pyarrow')
       ```
 * **`inputevents_based_medications.parquet`** (1282499 rows × 21 columns, 60 MB)
-  * tbc
+  * Subset of the MIMIC-III data set called `INPUTEVENTS_MV.csv`
+  * Filtered by ITEMIDs clearly related to medications and by ICUSTAY_IDs of interest from CHARTEVENTS.csv
+  * Additionally contains column DURATION_IN_MIN with duration from STARTTIME to ENDTIME in minutes (negative durations removed)
+    * ```python
+      import dask.dataframe as dd
+      from dask.diagnostics import ProgressBar
+      import pandas as pd
+
+      # Data types based on MIMIC schema specification https://mit-lcp.github.io/mimic-schema-spy/tables/inputevents_mv.html
+      # Problem: Complicated use of integer data types with NaNs in Pandas, see https://pandas.pydata.org/pandas-docs/stable/user_guide/gotchas.html#nan-integer-na-values-and-na-type-promotions
+      # Decision: Decision: Integers are read in as 'float64' and strings as 'object'
+      d_items = dd.read_csv('../data/mimic-iii-clinical-database-1.4/D_ITEMS.csv', dtype={
+          'ROW_ID': 'float64', # int according to specification
+          'ITEMID': 'float64', # int according to specification
+          'LABEL': 'object', # varchar according to specification
+          'ABBREVIATION': 'object', # varchar according to specification
+          'DBSOURCE': 'object', # varchar according to specification
+          'LINKSTO': 'object', # varchar according to specification
+          'CATEGORY': 'object', # varchar according to specification
+          'UNITNAME': 'object', # varchar according to specification
+          'PARAM_TYPE': 'object', # varchar according to specification
+          'CONCEPTID': 'float64' # int according to specification
+      })
+
+      with ProgressBar():
+          # Filter for ITEMIDs from INPUTEVENTS_MV
+          medication_items = d_items[d_items['LINKSTO'] == 'inputevents_mv']
+
+          # Filter by categories clearly related to medications (disregard "Fluids - Other (Not In Use)" because it also includes liquid and special nutrition)
+          medication_items = medication_items[medication_items['CATEGORY'].isin(['Medications', 'Blood Products/Colloids', 'Antibiotics'])]
+
+          # Apply the previously defined commands to the Dask DataFrame, resulting in the desired Pandas DataFrame
+          medication_items = medication_items.compute()
+
+
+      # Data types based on MIMIC schema specification https://mit-lcp.github.io/mimic-schema-spy/tables/inputevents_mv.html
+      # Problem: Complicated use of integer data types with NaNs in Pandas, see https://pandas.pydata.org/pandas-docs/stable/user_guide/gotchas.html#nan-integer-na-values-and-na-type-promotions
+      # Decision: Decision: Floats and integers are read in as 'float64', strings as 'object', and timestamps via Dask's parse_dates provided for this purpose
+      inputevents = dd.read_csv('../data/mimic-iii-clinical-database-1.4/INPUTEVENTS_MV.csv', parse_dates=['STARTTIME', 'ENDTIME', 'STORETIME', 'COMMENTS_DATE'], dtype={
+         'ROW_ID': 'float64', # int4 according to specification
+         'SUBJECT_ID': 'float64', # int4 according to specification
+         'HADM_ID': 'float64', # int4 according to specification
+         'ICUSTAY_ID': 'float64', # int4 according to specification
+
+          'ITEMID': 'float64', # int4 according to specification
+          'AMOUNT': 'float64', # float8 according to specification
+          'AMOUNTUOM': 'object', # varchar according to specification
+          'RATE': 'float64', # float8 according to specification
+          'RATEUOM': 'object', # varchar according to specification
+
+          'CGID': 'float64', # int4 according to specification
+          'ORDERID': 'float64', # int4 according to specification
+          'LINKORDERID': 'float64', # int4 according to specification
+          'ORDERCATEGORYNAME': 'object', # varchar according to specification
+          'SECONDARYORDERCATEGORYNAME': 'object', # varchar according to specification
+          'ORDERCOMPONENTTYPEDESCRIPTION': 'object', # varchar according to specification
+          'ORDERCATEGORYDESCRIPTION': 'object', # varchar according to specification
+
+          'PATIENTWEIGHT': 'float64', # float8 according to specification
+          'TOTALAMOUNT': 'float64', # float8 according to specification
+          'TOTALAMOUNTUOM': 'object', # varchar according to specification
+
+          'ISOPENBAG': 'float64', # int2 according to specification
+          'CONTINUEINNEXTDEPT': 'float64', # int2 according to specification
+          'CANCELREASON': 'float64', # int2 according to specification
+          'STATUSDESCRIPTION': 'object', # varchar according to specification
+          'COMMENTS_STATUS': 'object', # varchar according to specification
+          'COMMENTS_TITLE': 'object', # varchar according to specification
+          'ORIGINALAMOUNT': 'float64', # float8 according to specification
+          'ORIGINALRATE': 'float64' # float8 according to specification
+      })
+
+      # Get all relevant ICU stays
+      unique_ICU_stays = pd.read_parquet('../data/unique_icustays_in_chartevents_subset.parquet', engine='pyarrow')
+
+      with ProgressBar():
+          # Extract relevant columns
+          inputevents_subset = inputevents[['ICUSTAY_ID', 'STARTTIME', 'ENDTIME', 'ITEMID', 'AMOUNT', 'AMOUNTUOM', 'RATE', 'RATEUOM', 'STORETIME', 'ORDERID', 'LINKORDERID', 'ORDERCATEGORYNAME', 'SECONDARYORDERCATEGORYNAME', 'ORDERCOMPONENTTYPEDESCRIPTION', 'ORDERCATEGORYDESCRIPTION' , 'TOTALAMOUNT', 'TOTALAMOUNTUOM', 'STATUSDESCRIPTION', 'ORIGINALAMOUNT', 'ORIGINALRATE']]
+
+          # Filter by ICUSTAY_IDs
+          inputevents_subset = inputevents_subset[inputevents_subset.ICUSTAY_ID.isin(unique_ICU_stays.ICUSTAY_ID)]
+
+          # Drop rows without ICUSTAY_ID
+          inputevents_subset = inputevents_subset.dropna(how='any', subset=['ICUSTAY_ID'])
+
+          # Reduce ITEMIDs to the ones whose categories are clearly related to medications
+          inputevents_subset = inputevents_subset[inputevents_subset['ITEMID'].isin(medication_items.ITEMID.unique())]
+
+          # Drop rows with TOTALAMOUNT = NaN because it should always be set (also removes all NaN values in TOTALAMOUNTUOM)
+          inputevents_subset = inputevents_subset[inputevents_subset.TOTALAMOUNT.notnull()]
+
+          # Apply the previously defined commands to the Dask DataFrame, resulting in the desired Pandas DataFrame
+          inputevents_subset = inputevents_subset.compute()
+
+      # Calculate difference betweeen STARTTIME and ENDTIME
+      inputevents_subset['DURATION_IN_MIN'] = (pd.to_datetime(inputevents_subset['ENDTIME']) - pd.to_datetime(inputevents_subset['STARTTIME'])) / pd.Timedelta(minutes=1)
+
+      # Remove negative durations (STARTTIME after ENDTIME)
+      inputevents_subset = inputevents_subset[inputevents_subset['DURATION_IN_MIN'] >= 0]
+
+      # Sort rows for better overview
+      inputevents_subset = inputevents_subset.sort_values(by=['ICUSTAY_ID', 'STARTTIME','ENDTIME', 'ITEMID'])
+
+      # Reset index
+      inputevents_subset = inputevents_subset.reset_index(drop=True)
+
+      # Save as parquet file
+      pd.DataFrame(inputevents_subset).to_parquet('../data/inputevents_based_medications.parquet', engine='pyarrow')
+      ```
