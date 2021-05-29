@@ -128,16 +128,13 @@ The following data sets are available:
           'SUBJECT_ID': 'float64', # int4 according to specification
           'HADM_ID': 'float64', # int4 according to specification
           'ICUSTAY_ID': 'float64', # int4 according to specification
-
           'DRUG_TYPE': 'object', # varchar according to specification
           'DRUG': 'object', # varchar according to specification
           'DRUG_NAME_POE': 'object', # varchar according to specification
           'DRUG_NAME_GENERIC': 'object', # varchar according to specification
           'FORMULARY_DRUG_CD': 'object', # varchar according to specification
-
           'GSN': 'object', # varchar according to specification
           'NDC': 'object', # varchar according to specification
-
           'PROD_STRENGTH': 'object', # varchar according to specification
           'DOSE_VAL_RX': 'object', # varchar according to specification
           'DOSE_UNIT_RX': 'object', # varchar according to specification
@@ -221,17 +218,15 @@ The following data sets are available:
       # Problem: Complicated use of integer data types with NaNs in Pandas, see https://pandas.pydata.org/pandas-docs/stable/user_guide/gotchas.html#nan-integer-na-values-and-na-type-promotions
       # Decision: Decision: Floats and integers are read in as 'float64', strings as 'object', and timestamps via Dask's parse_dates provided for this purpose
       inputevents = dd.read_csv('../data/mimic-iii-clinical-database-1.4/INPUTEVENTS_MV.csv', parse_dates=['STARTTIME', 'ENDTIME', 'STORETIME', 'COMMENTS_DATE'], dtype={
-         'ROW_ID': 'float64', # int4 according to specification
-         'SUBJECT_ID': 'float64', # int4 according to specification
-         'HADM_ID': 'float64', # int4 according to specification
-         'ICUSTAY_ID': 'float64', # int4 according to specification
-
+          'ROW_ID': 'float64', # int4 according to specification
+          'SUBJECT_ID': 'float64', # int4 according to specification
+          'HADM_ID': 'float64', # int4 according to specification
+          'ICUSTAY_ID': 'float64', # int4 according to specification
           'ITEMID': 'float64', # int4 according to specification
           'AMOUNT': 'float64', # float8 according to specification
           'AMOUNTUOM': 'object', # varchar according to specification
           'RATE': 'float64', # float8 according to specification
           'RATEUOM': 'object', # varchar according to specification
-
           'CGID': 'float64', # int4 according to specification
           'ORDERID': 'float64', # int4 according to specification
           'LINKORDERID': 'float64', # int4 according to specification
@@ -239,11 +234,9 @@ The following data sets are available:
           'SECONDARYORDERCATEGORYNAME': 'object', # varchar according to specification
           'ORDERCOMPONENTTYPEDESCRIPTION': 'object', # varchar according to specification
           'ORDERCATEGORYDESCRIPTION': 'object', # varchar according to specification
-
           'PATIENTWEIGHT': 'float64', # float8 according to specification
           'TOTALAMOUNT': 'float64', # float8 according to specification
           'TOTALAMOUNTUOM': 'object', # varchar according to specification
-
           'ISOPENBAG': 'float64', # int2 according to specification
           'CONTINUEINNEXTDEPT': 'float64', # int2 according to specification
           'CANCELREASON': 'float64', # int2 according to specification
