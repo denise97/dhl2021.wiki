@@ -1,5 +1,9 @@
 # Masterproject Predictive Maintenance for Patients
 
+## General
+
+* GPUs we have access to: ac922-02, ic922-01/02 and dgxa100-01
+
 ## Alarm Management in Intensive Care Units
 
 ### Materials
