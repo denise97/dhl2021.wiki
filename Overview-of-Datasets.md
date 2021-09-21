@@ -2,7 +2,7 @@
 
 To use them, simply read them in as Pandas DataFrame. For large data sets, it is recommended to read them in as Dask DataFrame, as this allows parallel computation. A Dask DataFrame is a large parallel DataFrame composed of many smaller Pandas DataFrames, split along the index (learn more about [Dask](https://docs.dask.org/en/latest/dataframe.html)).
 
-Note: A peculiarity of saving Pandas dataframes as Parquet is that "**parquet must have string column names**". If dataframes have e.g. integer column names, these must be converted to strings before saving. So don't be surprised if you find string column names in the data frames read from Parquet (it's probably rather rare to have non-string column names anyway).
+Note: A peculiarity of saving Pandas DataFrames as Parquet is that "**parquet must have string column names**". If dataframes have e.g. integer column names, these must be converted to strings before saving. So don't be surprised if you find string column names in the data frames read from Parquet (it's probably rather rare to have non-string column names anyway).
 
 You can read in Parquet files as Pandas or Dask DataFrame as follows:
 
