@@ -1,12 +1,6 @@
 # Masterproject Predictive Maintenance for Patients
 
-## General
-
-* GPUs we have access to: ac922-02, ic922-01/02 and dgxa100-01
-
-## Alarm Management in Intensive Care Units
-
-### Materials
+## Materials
 
 * [MIMIC-III](https://mimic.physionet.org/) has irregular vital parameters and alarm thresholds (but no alarm events)
   * **[MIMIC-III Clinical Database 1.4](https://physionet.org/content/mimiciii/1.4/)**
@@ -31,9 +25,3 @@
 we might want to start simpler with
   * (S)ARIMA(X) models, check out https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/
   * Time-series forecasting with Recurrent Neural Networks (RNNs) and Hidden Markov Models (HMMs)
- 
- ## Federated Learning for Predicting Complications After Surgery
- 
-* Methods:
-  * TensorFlow Federated (https://www.tensorflow.org/federated/tutorials/federated_learning_for_image_classification) or similar framework.
-  * Simple Logistic Regression model vs. Neural Network
