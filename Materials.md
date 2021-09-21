@@ -1,7 +1,3 @@
-# Masterproject Predictive Maintenance for Patients
-
-## Materials
-
 * [MIMIC-III](https://mimic.physionet.org/) has irregular vital parameters and alarm thresholds (but no alarm events)
   * **[MIMIC-III Clinical Database 1.4](https://physionet.org/content/mimiciii/1.4/)**
   * [MIMIC website](https://mimic.physionet.org/mimicdata/)
