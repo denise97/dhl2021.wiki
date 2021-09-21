@@ -1,9 +1,3 @@
-# File Overview
-
-This page provides on overview over the files located on the shared drive.
-
-## Data sets
-
 **Most data files are preprocessed and stored in Parquet format.** The Parquet format offers compressed, efficient columnar data representation (learn more about [Parquet](https://parquet.apache.org/documentation/latest/)).
 
 To use them, simply read them in as Pandas DataFrame. For large data sets, it is recommended to read them in as Dask DataFrame, as this allows parallel computation. A Dask DataFrame is a large parallel DataFrame composed of many smaller Pandas DataFrames, split along the index (learn more about [Dask](https://docs.dask.org/en/latest/dataframe.html)).
