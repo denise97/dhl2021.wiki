@@ -86,7 +86,7 @@ The following data sets are available:
       ```
 * **`unique_icustays_in_chartevents_subset.parquet`** (23446 rows × 1 columns, 138 KB)
   * This DataFrame contains only the ICUSTAY_ID column, which contains all unique ICUSTAY_IDs contained in `chartevents_subset.parquet`.
-    * ```python
+    ```python
       import pandas as pd
       import pyarrow as pa
       
@@ -108,7 +108,7 @@ The following data sets are available:
   * Relevant ICUSTAY_IDs are the ones that can be found in `unique_icustays_in_chartevents_subset.parquet`
   * Additionally contains integer column DATE_DIF with difference betweeen STARTDATE and ENDDATE in days (negative differences removed)
   * Freed from rows with NaN entries 
-    * ```python
+    ```python
       import numpy as np
       import pandas as pd
       import dask.dataframe as dd
@@ -176,7 +176,7 @@ The following data sets are available:
   * Subset of the MIMIC-III data set called `INPUTEVENTS_MV.csv`
   * Filtered by ITEMIDs clearly related to medications and by ICUSTAY_IDs of interest from CHARTEVENTS.csv
   * Additionally contains column DURATION_IN_MIN with duration from STARTTIME to ENDTIME in minutes (negative durations removed)
-    * ```python
+    ```python
       import dask.dataframe as dd
       from dask.diagnostics import ProgressBar
       import pandas as pd
