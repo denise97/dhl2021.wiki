@@ -21,8 +21,8 @@ ddf = dd.read_parquet(filepath, engine='pyarrow')
 pdf = pd.read_parquet(filepath, engine='pyarrow')
 ```
 
-The following data sets are available:
-## **`chartevents_subset.parquet`** (9175037 rows × 15 columns, 109 MB)
+## **`chartevents_subset.parquet`**
+  * 9175037 rows × 15 columns, 109 MB
   * Subset of the MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * No change in columns, all have been kept.
   * The number of rows has been significantly reduced by filtering for specific ITEMIDs and removing rows without ICUSTAY_ID:
@@ -84,7 +84,8 @@ The following data sets are available:
       # Save as parquet file
       pd.DataFrame(chartevents_subset).to_parquet('../data/chartevents_subset.parquet', engine='pyarrow')
       ```
-## **`unique_icustays_in_chartevents_subset.parquet`** (23446 rows × 1 columns, 138 KB)
+## **`unique_icustays_in_chartevents_subset.parquet`** 
+  * 23446 rows × 1 columns, 138 KB
   * This DataFrame contains only the ICUSTAY_ID column, which contains all unique ICUSTAY_IDs contained in `chartevents_subset.parquet`.
     ```python
       import pandas as pd
@@ -99,7 +100,8 @@ The following data sets are available:
       # Save as parquet file (To do this, the Pandas Series must be converted to a Pandas DataFrame.)
       pd.DataFrame(unique_icustays_in_chartevents_subset).to_parquet('../data/unique_icustays_in_chartevents_subset.parquet', engine='pyarrow')
       ```
-* **`unique_icustays_in_chartevents.parquet`** (60841 rows × 1 columns, 410 KB)
+## **`unique_icustays_in_chartevents.parquet`** 
+  * 60841 rows × 1 columns, 410 KB
   * Unique ICU stays in MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * Not available on server yet
   * Only column 'ICUSTAY_ID' has been kept, on which uniqueness has been applied.
@@ -172,7 +174,8 @@ The following data sets are available:
       # Save as parquet file
       pd.DataFrame(medication_subset).to_parquet('../data/prescriptions_based_medications.parquet', engine='pyarrow')
       ```
-* **`inputevents_based_medications.parquet`** (1282499 rows × 21 columns, 60 MB)
+## **`inputevents_based_medications.parquet`**
+  * 1282499 rows × 21 columns, 60 MB
   * Subset of the MIMIC-III data set called `INPUTEVENTS_MV.csv`
   * Filtered by ITEMIDs clearly related to medications and by ICUSTAY_IDs of interest from CHARTEVENTS.csv
   * Additionally contains column DURATION_IN_MIN with duration from STARTTIME to ENDTIME in minutes (negative durations removed)
