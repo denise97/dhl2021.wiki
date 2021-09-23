@@ -105,7 +105,9 @@ pdf = pd.read_parquet(filepath, engine='pyarrow')
   * Unique ICU stays in MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * Not available on server yet
   * Only column 'ICUSTAY_ID' has been kept, on which uniqueness has been applied.
-* **`prescriptions_based_medications.parquet`** (1287829 rows × 10 columns, 9 MB)
+
+## **`prescriptions_based_medications.parquet`** 
+  * 1287829 rows × 10 columns, 9 MB
   * Subset of the MIMIC-III data set called `PRESCRIPTIONS.csv` containing the medication information for each relevant ICUSTAY_ID with its date period, drug type, drug name and dosis
   * Relevant ICUSTAY_IDs are the ones that can be found in `unique_icustays_in_chartevents_subset.parquet`
   * Additionally contains integer column DATE_DIF with difference betweeen STARTDATE and ENDDATE in days (negative differences removed)
