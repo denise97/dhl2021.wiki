@@ -21,7 +21,7 @@ we might want to start simpler with
   * (S)ARIMA(X) models, check out https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/
   * Time-series forecasting with Recurrent Neural Networks (RNNs) and Hidden Markov Models (HMMs)
 
-## GitLab Repos Jonas
+## Related Repositories
   * https://gitlab.hpi.de/jonas.chromik/mimic-alarms
   * https://gitlab.hpi.de/jonas.chromik/eicu-crd-forecasting
 
