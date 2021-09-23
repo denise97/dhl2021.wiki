@@ -1,3 +1,4 @@
+## Materials
 * [MIMIC-III](https://mimic.physionet.org/) has irregular vital parameters and alarm thresholds (but no alarm events)
   * **[MIMIC-III Clinical Database 1.4](https://physionet.org/content/mimiciii/1.4/)**
   * [MIMIC website](https://mimic.physionet.org/mimicdata/)
@@ -13,11 +14,14 @@
   * **[eICU Collaborative Research Database 2.0](https://physionet.org/content/eicu-crd/2.0/)**
   * [eICU git repo](https://github.com/mit-lcp/eicu-code)
   * **[eICU website](https://eicu-crd.mit.edu/gettingstarted/access/)**
-* GitLab Repos Jonas:
-  * https://gitlab.hpi.de/jonas.chromik/mimic-alarms
-  * https://gitlab.hpi.de/jonas.chromik/eicu-crd-forecasting
-* Methods:
+
+## Methods
   * [TensorFlow tutorial on time series forecasting](https://www.tensorflow.org/tutorials/structured_data/time_series), but
 we might want to start simpler with
   * (S)ARIMA(X) models, check out https://www.statsmodels.org/stable/index.html and http://alkaline-ml.com/pmdarima/
   * Time-series forecasting with Recurrent Neural Networks (RNNs) and Hidden Markov Models (HMMs)
+
+## GitLab Repos Jonas
+  * https://gitlab.hpi.de/jonas.chromik/mimic-alarms
+  * https://gitlab.hpi.de/jonas.chromik/eicu-crd-forecasting
+
