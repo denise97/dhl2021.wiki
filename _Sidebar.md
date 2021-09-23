@@ -1,5 +1,8 @@
 Master Project "Predictive Maintenance for Patients"
 * [Materials and Links](https://github.com/denise97/dhl2021/wiki/Materials-and-Links)
+  * [Materials](https://github.com/denise97/dhl2021/wiki/Materials-and-Links#materials)
+  * [Methods](https://github.com/denise97/dhl2021/wiki/Materials-and-Links#methods)
+  * [Related Repositories](https://github.com/denise97/dhl2021/wiki/Materials-and-Links#related-repositories)
 * [Excerpt of Produced Datasets](https://github.com/denise97/dhl2021/wiki/Excerpt-of-Produced-Datasets)
   * [Chartevents Subset](https://github.com/denise97/dhl2021/wiki/Excerpt-of-Produced-Datasets#chartevents_subsetparquet)
   * [Unique ICU Stays (Chartevents Subset)](https://github.com/denise97/dhl2021/wiki/Excerpt-of-Produced-Datasets#unique_icustays_in_chartevents_subsetparquet)
