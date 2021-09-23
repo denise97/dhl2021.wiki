@@ -22,7 +22,7 @@ pdf = pd.read_parquet(filepath, engine='pyarrow')
 ```
 
 The following data sets are available:
-* **`chartevents_subset.parquet`** (9175037 rows × 15 columns, 109 MB)
+## **`chartevents_subset.parquet`** (9175037 rows × 15 columns, 109 MB)
   * Subset of the MIMIC-III data set called `CHARTEVENTS.csv` (see also respective [MIMIC schema website](https://mit-lcp.github.io/mimic-schema-spy/tables/chartevents.html))
   * No change in columns, all have been kept.
   * The number of rows has been significantly reduced by filtering for specific ITEMIDs and removing rows without ICUSTAY_ID:
@@ -84,7 +84,7 @@ The following data sets are available:
       # Save as parquet file
       pd.DataFrame(chartevents_subset).to_parquet('../data/chartevents_subset.parquet', engine='pyarrow')
       ```
-* **`unique_icustays_in_chartevents_subset.parquet`** (23446 rows × 1 columns, 138 KB)
+## **`unique_icustays_in_chartevents_subset.parquet`** (23446 rows × 1 columns, 138 KB)
   * This DataFrame contains only the ICUSTAY_ID column, which contains all unique ICUSTAY_IDs contained in `chartevents_subset.parquet`.
     ```python
       import pandas as pd
